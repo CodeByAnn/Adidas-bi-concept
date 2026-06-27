@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Planning Intelligence Cockpit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260627-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow hero-eyebrow">
+          <span>Supply Chain BI Concept for Adidas</span>
+          <span>By Anna Kudyba</span>
+        </p>
+        <h1>Supply Planning Intelligence Cockpit</h1>
+        <h2>One version of truth.</h2>
+        <p class="hero-copy">
+          Supply planning decisions become harder when demand signals, confirmed supply, inventory exposure,
+          replenishment delays and data quality do not tell the same story. This concept shows how a BI cockpit
+          could prioritize exceptions, explain root causes and support faster planning decisions.
+        </p>
+      </div>
+      <aside class="hero-panel" aria-label="Dashboard question">
+        <div class="adidas-wordmark" aria-hidden="true">adidas</div>
+        <div class="question-block">
+          <span>Business question</span>
+          <strong>Where is supply planning risk building up?</strong>
+          <p>And what should be investigated first?</p>
+        </div>
+      </aside>
+    </header>
+
+    <section class="kpi-grid" aria-label="Executive KPIs">
+      <article class="kpi-card">
+        <small>Forecast accuracy</small>
+        <strong id="kpi-accuracy">82.4%</strong>
+        <p>Below target in Footwear / Europe</p>
+      </article>
+      <article class="kpi-card">
+        <small>Confirmed supply coverage</small>
+        <strong id="kpi-coverage">91.7%</strong>
+        <p>Healthy globally, uneven by region</p>
+      </article>
+      <article class="kpi-card high">
+        <small>Open high-risk exceptions</small>
+        <strong id="kpi-high">14</strong>
+        <p>Concentrated in launch products</p>
+      </article>
+      <article class="kpi-card">
+        <small>Inventory exposure</small>
+        <strong id="kpi-inventory">CHF 42.8M</strong>
+        <p>Aging risk in Apparel pockets</p>
+      </article>
+      <article class="kpi-card">
+        <small>Avg replenishment delay</small>
+        <strong id="kpi-delay">6.3 days</strong>
+        <p>Driven by transport and allocation</p>
+      </article>
+      <article class="kpi-card">
+        <small>Data quality score</small>
+        <strong id="kpi-quality">87%</strong>
+        <p>Late refresh still creates noise</p>
+      </article>
+    </section>
+
+    <section class="filters-panel" aria-label="Interactive filters">
+      <div>
+        <label for="region-filter">Region</label>
+        <select id="region-filter"></select>
+      </div>
+      <div>
+        <label for="category-filter">Category</label>
+        <select id="category-filter"></select>
+      </div>
+      <div>
+        <label for="risk-filter">Risk level</label>
+        <select id="risk-filter"></select>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">01 / Supply vs demand</p>
+            <h3>Strong supply plan helps demand follow the long-range planning.</h3>
+          </div>
+          <span class="chip">Units</span>
+        </div>
+        <div id="supply-chart" class="chart"></div>
+        <p id="supply-insight" class="insight"></p>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">02 / Exception radar</p>
+            <h3>Priority queue</h3>
+          </div>
+          <span class="chip danger">Risk weighted</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Region</th>
+                <th>Category</th>
+                <th>Product family</th>
+                <th>Exception</th>
+                <th>Impact</th>
+                <th>Risk</th>
+                <th>Owner</th>
+                <th>Recommended action</th>
+              </tr>
+            </thead>
+            <tbody id="exception-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel waterfall-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">03 / Root-cause logic</p>
+            <h3>Why does the red KPI exist?</h3>
+          </div>
+          <span class="chip">Selected gap</span>
+        </div>
+        <div id="waterfall-chart" class="chart compact-chart"></div>
+        <p class="insight">Root-cause analysis of a red KPI proactively helps in a better planning.</p>
+      </section>
+
+      <section class="panel data-quality-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">04 / One version of truth</p>
+            <h3>Data quality checks</h3>
+          </div>
+          <span class="chip">Governance</span>
+        </div>
+        <div id="quality-list" class="quality-list"></div>
+        <p class="governance-note">A metric is trusted when the definition, owner, refresh logic and validation rule are clear.</p>
+      </section>
+
+      <section class="panel stakeholder-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">05 / Stakeholder adoption</p>
+            <h3>Same data, different decisions</h3>
+          </div>
+        </div>
+        <div class="stakeholder-grid">
+          <article>
+            <small>Supply Planning</small>
+            <p>Exception queue, supply gaps, replenishment risk</p>
+          </article>
+          <article>
+            <small>Finance</small>
+            <p>Inventory exposure, working capital, risk value</p>
+          </article>
+          <article>
+            <small>Market Operations</small>
+            <p>Availability risk, delay impact, action owner</p>
+          </article>
+          <article>
+            <small>Leadership</small>
+            <p>Top risks, trend, decision needed</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rollout-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">06 / From dashboard to adopted capability</p>
+            <h3>Good BI becomes an operating routine.</h3>
+          </div>
+        </div>
+        <div class="checklist">
+          <span>KPI definition agreed</span>
+          <span>Source tables confirmed</span>
+          <span>Refresh logic validated</span>
+          <span>UAT completed with pilot users</span>
+          <span>Documentation published</span>
+          <span>Exception ownership agreed</span>
+          <span>Monthly feedback loop active</span>
+        </div>
+        <p class="insight">Good BI is a whole operating routine around the reports and dashboards.</p>
+      </section>
+    </main>
+
+    <footer>
+      Independent concept of one version of truth with simulated data.
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="script.js?v=20260627-2"></script>
+</body>
+</html>
